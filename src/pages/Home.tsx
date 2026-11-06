@@ -14,12 +14,6 @@ const TEAM_MEMBERS = [
     url: 'https://www.lesswrong.com/users/rauno-arike',
   },
   {
-    name: 'Shubhorup Biswas',
-    role: 'Research Scientist',
-    img: '/images/shubhorup-biswas.jpg',
-    url: 'https://www.lesswrong.com/users/shubhorup-biswas',
-  },
-  {
     name: 'Dennis Akar',
     role: 'Research Scientist',
     img: '/images/dennis.webp',
@@ -155,8 +149,8 @@ export default function Home() {
                       <span className="pub-authors">Rauno Arike</span>
                     </li>
                     <li>
-                      <a href="https://www.lesswrong.com/posts/zkccztuSjLshffrNr/13-arguments-about-a-transition-to-neuralese-ais" target="_blank" rel="noopener noreferrer">
-                        13 Arguments About a Transition to Neuralese AIs
+                      <a href="https://www.lesswrong.com/posts/LqSZZAriGqgsGDQe3/gpt-6-1-sol-nearly-matches-the-no-cot-performance-of-gpt-6" target="_blank" rel="noopener noreferrer">
+                        GPT-6.1 Sol nearly matches the no-CoT performance of GPT-6 Astra
                       </a>
                       <span className="pub-authors">Rauno Arike</span>
                     </li>
@@ -169,6 +163,12 @@ export default function Home() {
                     <li>
                       <a href="https://www.lesswrong.com/posts/tEFD2bgNWZ6XcurKA/the-most-forbidden-technique-is-not-always-forbidden-1" target="_blank" rel="noopener noreferrer">
                         The Most Forbidden Technique is not always forbidden
+                      </a>
+                      <span className="pub-authors">Rauno Arike</span>
+                    </li>
+                    <li>
+                      <a href="https://www.lesswrong.com/posts/zkccztuSjLshffrNr/13-arguments-about-a-transition-to-neuralese-ais" target="_blank" rel="noopener noreferrer">
+                        13 Arguments About a Transition to Neuralese AIs
                       </a>
                       <span className="pub-authors">Rauno Arike</span>
                     </li>
