@@ -97,7 +97,7 @@ export default function Home() {
                 <h3>Monitoring & Hidden Reasoning</h3>
                 <p>
                 Much of our work to date has been on chain-of-thought monitoring. We have investigated how information access affects LLM monitors' ability to detect sabotage, developed a taxonomy for understanding hidden reasoning processes within LLMs, and contributed to a no-CoT task-completion time horizon benchmark.
-                Our current focus is on developing a <i>science of held-out monitors</i>. We are studying when our held-out measures of alignment silently degrade as we train LLMs against correlated proxies, and when they remain trustworthy.
+                Our current focus is on developing a <i>science of held-out monitors</i>&mdash;understanding when held-out measures of alignment silently degrade as we train LLMs against correlated proxies&mdash;and on measuring LLMs' no-CoT capabilities.
                 </p>
 
                 <div className="pub-group">
@@ -193,9 +193,39 @@ export default function Home() {
 
             <div className="research-item">
               <div className="research-content">
-                <h3>Understanding and Shaping LLM Propensities</h3>
+                <h3>Frontier Lab Accountability</h3>
                 <p>
-                  We have also explored topics related to LLM propensities, including character training, generalization science, and model organisms of misalignment.
+                  Given the fast pace of the field, it is difficult to keep track of what
+                  frontier labs are doing and whether they're honouring their commitments.
+                  We aim to improve this situation by producing public information about
+                  labs' safety practices, verifying their claims, and scrutinizing pacing
+                  proposals. Some directions we're currently working on include studying
+                  ways in which base model perplexity can be gamed and doing a comparative
+                  analysis of system cards and safety reports of different labs.
+                </p>
+
+                <div className="pub-group">
+                  <h4 className="pub-group-label">Blog posts</h4>
+                  <ul className="pub-list">
+                    <li>
+                      <a href="https://www.lesswrong.com/posts/M72yCCqN7B5zN7Bb3/at-fixed-perplexity-open-weight-models-improve-52-95-ci-35" target="_blank" rel="noopener noreferrer">
+                        At fixed perplexity, open weight models improve 52% (95% CI: 35% - 75%) as fast as the open weight frontier
+                      </a>
+                      <span className="pub-authors">Vladimir Ivanov</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div className="research-item">
+              <div className="research-content">
+                <h3>Past Directions</h3>
+
+                <div className="past-direction">
+                <h4 className="past-direction-title">Understanding and Shaping LLM Propensities</h4>
+                <p>
+                  We explored topics related to LLM propensities, including character training, generalization science, and model organisms of misalignment.
                 </p>
 
                 <div className="pub-group">
@@ -215,12 +245,10 @@ export default function Home() {
                     </li>
                   </ul>
                 </div>
-              </div>
-            </div>
+                </div>
 
-            <div className="research-item">
-              <div className="research-content">
-                <h3>Continual Learning Safety</h3>
+                <div className="past-direction">
+                <h4 className="past-direction-title">Continual Learning Safety</h4>
                 <p>
                   We studied how continual learning may arise in LLM agents and what it
                   would mean for AI capabilities and safety. We're no longer actively pursuing this direction.
@@ -282,9 +310,7 @@ export default function Home() {
                     </li>
                   </ul>
                 </div>
-              </div>
-              <div className="research-figure">
-                <img src="/images/CL_robot.png" alt="CL Robot" />
+                </div>
               </div>
             </div>
           </div>

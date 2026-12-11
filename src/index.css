@@ -301,6 +301,21 @@ section {
   margin-bottom: 12px;
 }
 
+.past-direction {
+  margin-top: 28px;
+}
+
+.past-direction:first-of-type {
+  margin-top: 0;
+}
+
+.past-direction-title {
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
 .pub-group {
   margin-top: 16px;
 }
