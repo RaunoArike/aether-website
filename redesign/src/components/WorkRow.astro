@@ -1,0 +1,55 @@
+---
+import type { Publication } from '@/data/publications'
+import { bibtex, formatDate, linksOf, titleHtml } from '@/lib/pubs'
+import Authors from '@/components/Authors.astro'
+interface Props { pub: Publication; as?: 'h2' | 'h3' }
+const { pub, as: Heading = 'h3' } = Astro.props
+const links = linksOf(pub)
+---
+<li class="row" data-row data-kind={pub.kind === 'Paper' ? 'paper' : 'post'}>
+  <div class="meta">
+    <time datetime={pub.date}>{formatDate(pub.date)}</time>
+    <span class="tag" style={`--tag: var(--${pub.area})`}>{pub.kind}</span>
+    {pub.draft && <span class="tag draft">Draft, not public</span>}
+  </div>
+  <div class="body">
+    <Heading><a href={links[0].href} set:html={titleHtml(pub.title)} /></Heading>
+    <Authors pub={pub} />
+    {pub.parts && (
+      <details>
+        <summary>{pub.parts.length} parts</summary>
+        <ol>{pub.parts.map(p => <li><a href={p.href}>{p.title}</a></li>)}</ol>
+      </details>
+    )}
+  </div>
+  <div class="links">
+    {links.map(l => <a href={l.href}>{l.label}</a>)}
+    {pub.href && <button type="button" data-cite={bibtex(pub)}>Cite</button>}
+  </div>
+</li>
+<style>
+  .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px var(--gap); padding: 26px 0 30px; border-top: 1.5px solid var(--ink); }
+  .meta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .meta time { line-height: 1.75; }
+  .draft { background: none; box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .body { grid-column: 2 / 5; grid-row: 1; padding-right: 130px; }
+  h2, h3 { font: 500 26px/1.22 var(--serif); letter-spacing: -0.012em; max-width: 32em; text-wrap: pretty; }
+  h2 a, h3 a { text-decoration: none; }
+  h2 a:hover, h3 a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; }
+  .body :global(.authors) { margin-top: 10px; font-size: 16px; line-height: 1.5; max-width: 62em; }
+  .body :global(.affiliations), .body :global(.note) { margin-top: 5px; font-size: 14px; line-height: 1.5; color: var(--soft); max-width: 70em; }
+  .body :global([data-unfold]) { text-decoration: underline; text-underline-offset: .18em; }
+  details { margin-top: 12px; font-size: 16px; }
+  summary { cursor: pointer; width: fit-content; }
+  details ol { margin: 8px 0 0; padding-left: 1.4em; list-style: decimal; display: grid; gap: 6px; }
+  .links { grid-column: 4; grid-row: 1; justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 16px; line-height: 1.75; text-align: right; }
+  .links button { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1.5px; }
+  .links button:hover { text-decoration-thickness: 3px; }
+  @media (max-width: 860px) {
+    .row { grid-template-columns: 1fr; gap: 12px; padding: 22px 0 24px; }
+    .meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+    .body, .links { grid-column: auto; grid-row: auto; padding: 0; justify-self: start; }
+    h2, h3 { font-size: 23px; }
+    .links { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 20px; text-align: left; }
+  }
+</style>

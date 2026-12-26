@@ -1,0 +1,48 @@
+---
+// Every piece of past work: all of it at /research, and per focus area at /research/<slug>.
+import type { Area } from '@/data/site'
+import { areas } from '@/data/site'
+import Layout from '@/layouts/Layout.astro'
+import PageHead from '@/components/PageHead.astro'
+import WorkRow from '@/components/WorkRow.astro'
+import { allWork } from '@/lib/pubs'
+import { url } from '@/lib/url'
+
+export const getStaticPaths = () => [undefined, ...areas].map(area => ({ params: { area: area?.slug }, props: { area } }))
+const { area } = Astro.props as { area?: Area }
+const work = (await allWork()).filter(p => !area || p.area === area.id)
+const title = area?.short ?? 'Research'
+const ground = area ? `var(--${area.id})` : 'var(--sky)'
+---
+<Layout title={title} ground={ground}>
+  <PageHead title={title} ground={ground} />
+  <div class="filters">
+    <nav class="group" aria-label="Focus area">
+      <a href={url('/research/')} data-keep aria-current={!area ? 'page' : undefined}>Everything</a>
+      {areas.map(a => <a href={url(`/research/${a.slug}/`)} data-keep aria-current={a === area ? 'page' : undefined} style={`--tag: var(--${a.id})`}>{a.short}</a>)}
+    </nav>
+    <div class="group" role="group" aria-label="Type">
+      <button type="button" data-filter="kind" data-value="paper">Papers</button>
+      <button type="button" data-filter="kind" data-value="post">Blog posts</button>
+    </div>
+    <p class="visually-hidden" data-status role="status"></p>
+  </div>
+  <ul class="rows">{work.map(p => <WorkRow pub={p} as="h2" />)}</ul>
+  <p class="none" data-none hidden>Nothing here yet.</p>
+</Layout>
+<script>
+  import { setupList } from '@/lib/list'
+  setupList()
+</script>
+<style>
+  .filters { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 40px; padding: 36px var(--gutter); }
+  .group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .group > * { border-radius: 99px; padding: 9px 17px 10px; font-size: 16px; line-height: 1.2; font-weight: 520; text-decoration: none; transition: background .15s; }
+  .group a { background: var(--tag, #e8ebf0); }
+  .group button { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .group > :hover { box-shadow: inset 0 0 0 2.5px var(--ink); }
+  .group [aria-current], .group [aria-pressed='true'] { background: var(--ink); color: #fff; }
+  .rows, .none { margin: 0 var(--gutter); }
+  .rows { border-bottom: 1.5px solid var(--ink); margin-bottom: clamp(72px, 9vw, 140px); }
+  .none { padding: 0 0 120px; font-size: 20px; }
+</style>

@@ -1,0 +1,71 @@
+---
+// Four pieces of work side by side, each under a figure of its own. The whole block is a link to the piece.
+import type { Publication } from '@/data/publications'
+import type { AreaId } from '@/data/site'
+import { authorLine, formatDate, linksOf, titleHtml } from '@/lib/pubs'
+import CoveredPage from '@/components/CoveredPage.astro'
+import FadingTriangle from '@/components/FadingTriangle.astro'
+interface Props { area: AreaId; work: Publication[] }
+const { area, work } = Astro.props
+const Figure = { evidence: CoveredPage, technical: FadingTriangle }[area]
+---
+<ul class="spots" aria-label="Selected work">
+  {work.map((pub, i) => (
+    <li class="spot">
+      <div class="figure"><Figure n={i} /></div>
+      <div>
+        <p class="meta"><span class="tag">{pub.kind}</span> <time datetime={pub.date}>{formatDate(pub.date)}</time></p>
+        <h3><a href={linksOf(pub)[0].href} set:html={titleHtml(pub.title)} /></h3>
+        <p class="authors">{authorLine(pub)}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+<style>
+  .spots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+  .spot { position: relative; }
+  .figure { width: 88%; margin-bottom: clamp(18px, 2.2vw, 32px); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 16px; }
+  .tag { --tag: #fff; }
+  h3 { margin-top: 15px; font: 500 clamp(18px, 1.66vw, 27px)/1.22 var(--serif); letter-spacing: -0.012em; text-wrap: balance; }
+  h3 a { text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; }
+  .spot:hover h3 a { text-decoration: underline; text-decoration-thickness: 1.5px; }
+  .authors { margin-top: 10px; font-size: 16px; line-height: 1.45; }
+  @media (max-width: 1000px) {
+    .meta, .authors { font-size: 15px; }
+    /* The date fits next to "Paper" but not next to "Blog post", and the titles should all start at the same height. */
+    .meta { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 720px) {
+    /* Phones: one below the other, with the figure on the left. */
+    .spots { grid-template-columns: 1fr; gap: 36px; }
+    .spot { display: grid; grid-template-columns: clamp(80px, 24vw, 150px) minmax(0, 1fr); gap: clamp(18px, 5vw, 32px); }
+    .figure { width: 100%; margin: 4px 0 0; }
+    .meta { flex-direction: row; align-items: center; }
+    h3 { margin-top: 12px; font-size: 21px; }
+  }
+
+  /* The figures wait until they are first seen: then the sheets slide onto their pages and the triangles make a turn. */
+  .spots :global(.cover) { transition: translate .9s cubic-bezier(.3, 0, .15, 1), rotate .9s cubic-bezier(.3, 0, .15, 1); }
+  .spots :global(.triangle polygon) { transition: rotate 1.6s cubic-bezier(.55, 0, .2, 1); }
+  .waiting :global(.cover) { translate: var(--away); rotate: var(--turn); }
+  .waiting :global(.triangle polygon) { rotate: -120deg; }
+  @media (hover: hover) {
+    .spot:hover :global(.cover) { translate: var(--away); rotate: var(--turn); }
+    .spot:hover :global(.triangle polygon) { rotate: 120deg; }
+  }
+  .spot:has(a:focus-visible) :global(.cover) { translate: var(--away); rotate: var(--turn); }
+  .spot:has(a:focus-visible) :global(.triangle polygon) { rotate: 120deg; }
+  @media (prefers-reduced-motion: reduce) { .spots :global(.cover), .spots :global(.triangle polygon) { transition: none; } }
+</style>
+<script>
+  const seen = new IntersectionObserver(entries =>
+    entries.filter(e => e.isIntersecting).forEach((e, i) => {
+      seen.unobserve(e.target)
+      setTimeout(() => e.target.classList.remove('waiting'), 150 + i * 120)
+    }), { threshold: 0.4 })
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.spot').forEach(spot => { spot.classList.add('waiting'); seen.observe(spot) })
+  }
+</script>

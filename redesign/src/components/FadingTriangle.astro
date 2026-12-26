@@ -1,0 +1,18 @@
+---
+// Figure for technical alignment: the same triangle on smaller and smaller discs. It has the colour of the ground, so
+// the first is easy to see and the last hardly at all.
+interface Props { n: number }
+const side = 170, cx = 150, cy = 172
+const radii = [64, 42, 23, 9]
+const r = radii[Astro.props.n % radii.length]
+const corners = [-90, 30, 150].map(a => [cx + (side / Math.sqrt(3)) * Math.cos((a * Math.PI) / 180), cy + (side / Math.sqrt(3)) * Math.sin((a * Math.PI) / 180)])
+const points = corners.map(p => p.map(v => v.toFixed(2)).join(',')).join(' ')
+---
+<svg class="triangle" viewBox="0 0 300 292" aria-hidden="true">
+  {corners.map(([x, y]) => <circle cx={x.toFixed(2)} cy={y.toFixed(2)} r={r} />)}
+  <polygon points={points} style={`transform-origin: ${cx}px ${cy}px`} />
+</svg>
+<style>
+  svg { width: 100%; height: auto; fill: var(--ink); }
+  polygon { fill: var(--ground); }
+</style>

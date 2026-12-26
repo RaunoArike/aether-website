@@ -1,0 +1,63 @@
+---
+// The opening. Four discs, and the name on a sheet in the colour of the ground: you only see the sheet where it covers a disc.
+---
+<section class="opening">
+  <div class="stage">
+    <i></i><i></i><i></i><i></i>
+    <div class="drift"><div class="sheet"><h1>Aether <br />Research</h1></div></div>
+  </div>
+</section>
+<style>
+  .opening { container-type: inline-size; background: var(--sky); overflow: clip; }
+  .stage { --r: min(9.4cqw, 15svh); --edge: calc(var(--gutter) + var(--r)); position: relative; height: clamp(280px, calc(100svh - var(--header)), 66cqw); }
+  i { position: absolute; width: calc(2 * var(--r)); aspect-ratio: 1; border-radius: 50%; background: var(--ink); }
+  i:nth-child(-n + 2) { top: 0; }
+  i:nth-child(n + 3) { bottom: var(--gutter); }
+  i:nth-child(odd) { left: var(--gutter); }
+  i:nth-child(even) { right: var(--gutter); }
+  .drift { position: absolute; inset: var(--r) var(--edge) calc(var(--r) + var(--gutter)); }
+  .sheet { container-type: size; height: 100%; display: grid; place-items: center; background: var(--sky); transform: translate(var(--x, 0px), var(--y, 0px)); }
+  h1 { font-weight: 420; font-size: min(24.8cqw, 51cqh); line-height: .83; letter-spacing: -0.036em; text-wrap: nowrap; padding-top: .02em; }
+  @media (max-aspect-ratio: 4 / 5) {
+    /* Upright screens: the discs touch the sides of the screen and the sheet gets taller. */
+    .stage { --r: 14cqw; --edge: var(--r); height: min(calc(100svh - var(--header) - 40px), 128cqw); }
+    i:nth-child(odd) { left: 0; }
+    i:nth-child(even) { right: 0; }
+    h1 { font-size: 26.5cqw; line-height: .88; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* The sheet slides in over the discs and takes a bite out of each. */
+    .sheet { animation: arrive 1.5s cubic-bezier(.16, .8, .2, 1) .2s backwards; }
+    @keyframes arrive { from { translate: 0 100svh; } }
+    /* While scrolling away it lags behind, so the discs become whole again. */
+    @supports (animation-timeline: scroll()) {
+      .drift { animation: drift linear both; }
+      /* In a rule of its own: the minifier folds the timeline into the shorthand above, which browsers then reject. */
+      .stage .drift { animation-timeline: scroll(root); animation-range: 0 100svh; }
+      @keyframes drift { to { translate: 0 30%; } }
+    }
+  }
+</style>
+<script>
+  // With a mouse, the sheet leans a little towards the pointer.
+  const sheet = document.querySelector<HTMLElement>('.sheet')
+  if (sheet && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const stage = sheet.closest<HTMLElement>('.opening')!
+    const target = { x: 0, y: 0 }, now = { x: 0, y: 0 }
+    let frame = 0
+    const step = () => {
+      now.x += (target.x - now.x) * 0.07
+      now.y += (target.y - now.y) * 0.07
+      sheet.style.setProperty('--x', `${now.x.toFixed(2)}px`)
+      sheet.style.setProperty('--y', `${now.y.toFixed(2)}px`)
+      frame = Math.abs(target.x - now.x) + Math.abs(target.y - now.y) > 0.05 ? requestAnimationFrame(step) : 0
+    }
+    const lean = (x: number, y: number) => { target.x = x; target.y = y; if (!frame) frame = requestAnimationFrame(step) }
+    stage.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return
+      const box = stage.getBoundingClientRect()
+      lean(((e.clientX - box.left) / box.width - 0.5) * 48, ((e.clientY - box.top) / box.height - 0.5) * 36)
+    })
+    stage.addEventListener('pointerleave', () => lean(0, 0))
+  }
+</script>

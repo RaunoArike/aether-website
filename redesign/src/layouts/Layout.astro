@@ -1,0 +1,120 @@
+---
+// The page around every page: head tags, header, footer, and the styles everything shares.
+import '@fontsource-variable/archivo/standard.css'
+import '@fontsource-variable/archivo/standard-italic.css'
+import '@fontsource-variable/source-serif-4/opsz.css'
+import '@fontsource-variable/source-serif-4/opsz-italic.css'
+import Logo from '@/components/Logo.astro'
+import { description as siteDescription, github } from '@/data/site'
+import { url } from '@/lib/url'
+interface Props {
+  title?: string
+  description?: string
+  /** Colour behind the header, so it runs into whatever comes first on the page. */
+  ground?: string
+  /** On the home page the name is set large right below, so the header shows the symbol alone. */
+  home?: boolean
+}
+const { title, description = siteDescription, ground = 'var(--paper)', home = false } = Astro.props
+const fullTitle = title ? `${title} | Aether Research` : 'Aether Research'
+const inResearch = Astro.url.pathname.startsWith(url('/research'))
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {import.meta.env.BASE_URL !== '/' && <meta name="robots" content="noindex" /> /* not the main page yet */}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL(url('/preview.png'), Astro.site)} />
+    <meta property="og:image:alt" content="Aether Research" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top" style={`--ground: ${ground}`}>
+      <a class="home" href={url('/')} aria-label="Aether Research, home"><Logo symbolOnly={home} /></a>
+      <nav aria-label="Main">
+        <a href={url('/#focus')} class:list={{ wide: !home }}>Focus areas</a>
+        <a href={url('/research/')} aria-current={inResearch ? 'page' : undefined}>Research</a>
+        <a href={url('/#people')}>People</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="end">
+      <Logo class="end-logo" />
+      <ul>
+        <li><a href={github}>GitHub</a></li>
+        <li><a href={url('/past-hiring/')}>Past hiring round</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --ink: #0f1420;
+    --soft: #535a68;
+    --line: #d5d9e0;
+    --paper: #ffffff;
+    --sky: #a9d3f2;
+    --evidence: #b4dcc4;
+    --technical: #cdbff3;
+    --gutter: clamp(20px, 4vw, 64px);
+    --gap: clamp(20px, 2.8vw, 44px);
+    --header: 88px;
+    --sans: 'Archivo Variable', Helvetica, Arial, sans-serif;
+    --serif: 'Source Serif 4 Variable', Georgia, serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; font: 400 17px/1.55 var(--sans); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; overflow-x: clip; }
+  main { flex: 1 0 auto; }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+  h1, h2 { font-family: var(--serif); font-weight: 430; font-optical-sizing: auto; letter-spacing: -0.022em; line-height: 1.08; text-wrap: balance; }
+  h3 { font-weight: 640; letter-spacing: -0.008em; line-height: 1.25; }
+  ul, ol { list-style: none; }
+  img, svg { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 3px; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+  [hidden] { display: none !important; }
+  .skip { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--ink); color: #fff; padding: 10px 14px; }
+  .skip:focus { left: 0; }
+  .keep { white-space: nowrap; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tag { display: inline-block; border-radius: 99px; padding: 6px 13px 5px; font-size: 14px; font-weight: 520; line-height: 1.2; white-space: nowrap; color: var(--ink); background: var(--tag, var(--line)); }
+</style>
+
+<style>
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--header); padding: 20px var(--gutter); background: var(--ground); box-shadow: 0 1px var(--ground); }
+  .home { display: block; color: var(--ink); }
+  .home :global(.logo) { height: 42px; width: auto; }
+  .top nav { display: flex; gap: clamp(18px, 2.4vw, 36px); font-weight: 520; }
+  .top nav a { text-decoration: none; padding: 6px 0; white-space: nowrap; }
+  .top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+  .end { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 44px var(--gutter); background: var(--ink); color: #fff; }
+  .end :global(.end-logo) { height: 42px; width: auto; }
+  .end ul { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 16px; }
+  .end a { text-decoration: none; }
+  .end a:hover { text-decoration: underline; }
+  .end :focus-visible { outline-color: #fff; }
+  @media (max-width: 620px) {
+    .top { gap: 16px; }
+    .home :global(.logo) { height: 34px; }
+    .top nav { font-size: 16px; }
+    /* Next to the logo with the name there is only room for two links. */
+    .top .wide { display: none; }
+  }
+  @media (max-width: 370px) {
+    .home :global(.logo) { height: 31px; }
+    .top nav { font-size: 15px; gap: 14px; }
+  }
+</style>

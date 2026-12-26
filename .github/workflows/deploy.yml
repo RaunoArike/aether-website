@@ -21,10 +21,21 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            redesign/package-lock.json
       - run: npm ci
       - run: npm run build
+      # The new site, for now in a folder of the old one. redesign/README.md says how to make it the main page.
+      - run: npm ci
+        working-directory: redesign
+      - run: npm run build
+        working-directory: redesign
+        env:
+          SITE_BASE: /experimental
+      - run: mv redesign/dist dist/experimental
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

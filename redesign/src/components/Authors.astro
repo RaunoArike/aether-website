@@ -1,0 +1,32 @@
+---
+// Author line with affiliation numbers generated from the data. Long lists fold after `showAuthors`.
+import type { Publication } from '@/data/publications'
+import { authorsOf } from '@/lib/pubs'
+interface Props { pub: Publication; unfolded?: boolean }
+const { pub, unfolded = false } = Astro.props
+const authors = authorsOf(pub)
+const shown = unfolded ? authors.length : (pub.showAuthors ?? authors.length)
+const rest = authors.length - shown
+const numbered = (pub.affiliations?.length ?? 0) > 1
+---
+<div class:list={['byline', { folded: rest > 0 }]}>
+  <p class="authors">
+    {authors.map((a, i) => (
+      <span class:list={[{ aether: a.aether, extra: i >= shown }]}>{i > 0 && <span class="sep">, </span>}<span class="name">{a.name}</span>{numbered && a.at && <sup class="at">{a.at.join(',')}</sup>}{a.mark && <sup>{a.mark}</sup>}</span>
+    ))}
+    {rest > 0 && <button type="button" data-unfold>and {rest} others</button>}
+  </p>
+  {numbered && (
+    <p class="affiliations">
+      {pub.affiliations!.map((name, i) => <span>{i > 0 && '; '}<sup>{i + 1}</sup>{name}</span>)}
+    </p>
+  )}
+  {pub.note && (!numbered || rest > 0) && <p class="note">{pub.note}</p>}
+</div>
+<style is:global>
+  .byline sup { font-size: .68em; line-height: 0; vertical-align: .42em; margin-left: .06em; font-variant-numeric: tabular-nums; }
+  .byline .affiliations sup { margin: 0 .15em 0 0; }
+  .byline.folded .extra, .byline.folded .at, .byline.folded .affiliations { display: none; }
+  .byline:not(.folded) [data-unfold], .byline:not(.folded) .affiliations + .note { display: none; }
+  .byline .name { white-space: nowrap; }
+</style>

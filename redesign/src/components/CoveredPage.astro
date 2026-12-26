@@ -1,0 +1,25 @@
+---
+// Figure for public evidence: a page of text with a sheet lying on it in the colour of the ground. Nothing marks the
+// sheet except the lines it interrupts, so its position matters: these were searched for the ones where most of the
+// outline runs through a line, every corner sits on one, and no crumbs are left.
+// `away` is where the sheet goes when it slides off; Spotlights decides when.
+interface Props { n: number }
+const bar = 18, step = 34
+const pages = [
+  { lines: [272, 292, 256, 300, 282, 268, 294, 286, 300, 264, 188], sheet: { x: 61, y: 145, w: 124, h: 171, turn: -8 }, away: [260, -40, 9] },
+  { lines: [168, 0, 300, 278, 290, 262, 300, 284, 270, 288, 232], sheet: { x: 76, y: 75, w: 135, h: 139, turn: 6 }, away: [-270, 30, -12] },
+  { lines: [300, 280, 292, 274, 296, 300, 270, 288, 300, 252, 160], sheet: { x: 65, y: 51, w: 129, h: 187, turn: 21 }, away: [250, 60, 24] },
+  { lines: [240, 292, 290, 300, 272, 296, 284, 300, 290, 276, 150], sheet: { x: 78, y: 61, w: 146, h: 168, turn: -36 }, away: [-280, -30, 12] },
+]
+const { lines, sheet: s, away: [dx, dy, dr] } = pages[Astro.props.n % pages.length]
+---
+<svg viewBox="0 0 300 358" aria-hidden="true">
+  {lines.map((w, i) => w > 0 && <rect y={i * step} width={w} height={bar} />)}
+  <g transform={`rotate(${s.turn} ${s.x + s.w / 2} ${s.y + s.h / 2})`}>
+    <rect class="cover" x={s.x} y={s.y} width={s.w} height={s.h} style={`--away: ${dx}px ${dy}px; --turn: ${dr}deg`} />
+  </g>
+</svg>
+<style>
+  svg { width: 100%; height: auto; overflow: hidden; fill: var(--ink); }
+  .cover { fill: var(--ground); transform-box: fill-box; transform-origin: center; }
+</style>

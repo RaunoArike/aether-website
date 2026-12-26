@@ -1,0 +1,12 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import PageHead from '@/components/PageHead.astro'
+import { url } from '@/lib/url'
+---
+<Layout title="Page not found" ground="var(--sky)">
+  <PageHead title="Page not found" long />
+  <p><a href={url('/')}>Go to the home page</a></p>
+</Layout>
+<style>
+  p { padding: 48px var(--gutter) 120px; font-size: 20px; min-height: 40svh; }
+</style>
