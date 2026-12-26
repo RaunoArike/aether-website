@@ -40,7 +40,6 @@ const inResearch = Astro.url.pathname.startsWith(url('/research'))
     <header class="top" style={`--ground: ${ground}`}>
       <a class="home" href={url('/')} aria-label="Aether Research, home"><Logo symbolOnly={home} /></a>
       <nav aria-label="Main">
-        <a href={url('/#focus')} class:list={{ wide: !home }}>Focus areas</a>
         <a href={url('/research/')} aria-current={inResearch ? 'page' : undefined}>Research</a>
         <a href={url('/#people')}>People</a>
       </nav>
@@ -111,8 +110,6 @@ const inResearch = Astro.url.pathname.startsWith(url('/research'))
   @media (max-width: 620px) {
     .top { gap: 16px; }
     .home :global(.logo) { height: 34px; }
-    /* Next to the logo with the name there is only room for two links. */
-    .top .wide { display: none; }
   }
   @media (max-width: 370px) {
     .home :global(.logo) { height: 31px; }
