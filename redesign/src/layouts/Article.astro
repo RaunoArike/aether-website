@@ -28,20 +28,20 @@ const contents = headings.filter(h => h.depth === 2)
   </article>
 </Layout>
 <style>
-  .columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); padding: clamp(36px, 4.5vw, 64px) var(--gutter) clamp(72px, 9vw, 140px); }
-  .contents { position: sticky; top: 28px; align-self: start; font-size: 16px; line-height: 1.4; }
+  .columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); padding: clamp(36px, 3.6vw, 48px) var(--gutter) clamp(68px, 7vw, 100px); }
+  .contents { position: sticky; top: 28px; align-self: start; font-size: 15px; line-height: 1.4; }
   .contents ul { display: grid; gap: 10px; }
   .contents a { text-decoration: none; }
   .contents a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; }
   .prose {
     --fig-font: var(--sans); --fig-ink: var(--ink); --fig-soft: var(--soft); --fig-line: var(--line); --fig-surface: #fff; --fig-panel: #f2f4f8;
     --fig-series: #2c6fbb; --fig-control: #8b94a3; --fig-worse: #b8560b; --fig-better: #2c6fbb; --fig-mark: var(--ground); --fig-radius: 0px;
-    grid-column: 2 / -1; min-width: 0; font-size: 19px; line-height: 1.58;
+    grid-column: 2 / -1; min-width: 0; font-size: 18px; line-height: 1.58;
   }
   .prose > :global(*) { max-width: 38em; }
   .prose > :global(* + *) { margin-top: 1.1em; }
   .prose > :global(figure), .prose > :global(.wide) { max-width: none; margin-block: 2.6em 1.6em; }
-  .prose :global(h2) { font-size: 38px; margin-top: 1.6em; scroll-margin-top: 24px; }
+  .prose :global(h2) { font-size: 30px; margin-top: 1.6em; scroll-margin-top: 24px; }
   .prose > :global(h2:first-child), .prose .notice + :global(h2) { margin-top: 0; }
   .prose :global(h2 + *) { margin-top: .6em; }
   .prose :global(ul) { list-style: disc; padding-left: 1.2em; display: grid; gap: .45em; }
@@ -50,5 +50,4 @@ const contents = headings.filter(h => h.depth === 2)
   .prose :global(figcaption) { font-size: 16px; line-height: 1.5; color: var(--soft); max-width: 46em; margin-top: 18px; }
   .prose .notice { padding: 14px 18px; margin-bottom: 40px; box-shadow: inset 0 0 0 1.5px var(--ink); font-size: 16px; max-width: 45em; }
   @media (max-width: 1080px) { .contents { display: none; } .prose { grid-column: 1 / -1; } }
-  @media (max-width: 620px) { .prose { font-size: 18px; } .prose :global(h2) { font-size: 31px; } }
 </style>

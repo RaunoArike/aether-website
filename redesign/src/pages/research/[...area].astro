@@ -35,14 +35,14 @@ const ground = area ? `var(--${area.id})` : 'var(--sky)'
   setupList()
 </script>
 <style>
-  .filters { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 40px; padding: 36px var(--gutter); }
+  .filters { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 40px; padding: 28px var(--gutter); }
   .group { display: flex; flex-wrap: wrap; gap: 8px; }
-  .group > * { border-radius: 99px; padding: 9px 17px 10px; font-size: 16px; line-height: 1.2; font-weight: 520; text-decoration: none; transition: background .15s; }
+  .group > * { border-radius: 99px; padding: 8px 15px 9px; font-size: 15px; line-height: 1.2; font-weight: 520; text-decoration: none; transition: background .15s; }
   .group a { background: var(--tag, #e8ebf0); }
   .group button { box-shadow: inset 0 0 0 1.5px var(--ink); }
   .group > :hover { box-shadow: inset 0 0 0 2.5px var(--ink); }
   .group [aria-current], .group [aria-pressed='true'] { background: var(--ink); color: #fff; }
   .rows, .none { margin: 0 var(--gutter); }
-  .rows { border-bottom: 1.5px solid var(--ink); margin-bottom: clamp(72px, 9vw, 140px); }
+  .rows { border-bottom: 1.5px solid var(--ink); margin-bottom: clamp(68px, 7vw, 100px); }
   .none { padding: 0 0 120px; font-size: 20px; }
 </style>

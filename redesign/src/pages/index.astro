@@ -46,33 +46,35 @@ const spotlights = (await allWork()).filter(p => p.spotlight)
 <style>
   /* Everything below the opening sits on the same four columns. */
   .about, .team, .advisors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
-  .about { padding: clamp(72px, 9vw, 140px) var(--gutter) clamp(80px, 10vw, 156px); align-items: start; }
-  .intro { font-size: 19px; line-height: 1.5; padding-top: .5em; }
-  .statement { grid-column: 2 / 5; font: 400 clamp(30px, 3.9vw, 58px)/1.17 var(--serif); font-optical-sizing: auto; letter-spacing: -0.02em; text-wrap: pretty; }
+  .about { padding: clamp(60px, 6vw, 84px) var(--gutter) clamp(64px, 6.6vw, 92px); align-items: start; }
+  .intro { font-size: 17px; line-height: 1.5; padding-top: .35em; }
+  .statement { grid-column: 2 / 5; font: 400 clamp(29px, 2.5vw, 36px)/1.2 var(--serif); font-optical-sizing: auto; letter-spacing: -0.02em; text-wrap: pretty; }
 
-  .area { background: var(--ground); padding: clamp(52px, 6.6vw, 104px) var(--gutter) clamp(56px, 7vw, 112px); }
-  .area h2 { font-size: clamp(32px, 4.5vw, 68px); margin-bottom: clamp(34px, 4.4vw, 68px); }
-  .button { display: inline-block; margin-top: clamp(38px, 4.4vw, 68px); padding: 14px 26px 15px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 560; line-height: 1.2; text-decoration: none; transition: background .15s, color .15s; }
+  .area { background: var(--ground); padding: clamp(50px, 5vw, 72px) var(--gutter) clamp(54px, 5.2vw, 76px); }
+  .area h2 { font-size: clamp(32px, 2.8vw, 42px); margin-bottom: clamp(32px, 3.2vw, 44px); }
+  .button { display: inline-block; margin-top: clamp(34px, 3.2vw, 44px); padding: 12px 22px 13px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 560; line-height: 1.2; text-decoration: none; transition: background .15s, color .15s; }
   .button:hover { background: #fff; color: var(--ink); }
 
-  .people { padding: clamp(72px, 9vw, 140px) var(--gutter) 0; }
-  .people h2 { font-size: clamp(36px, 4.5vw, 68px); margin-bottom: 32px; }
-  .people { padding-bottom: clamp(80px, 10vw, 156px); }
+  .people { padding: clamp(60px, 6vw, 84px) var(--gutter) clamp(68px, 7vw, 100px); }
+  .people h2 { font-size: clamp(32px, 2.8vw, 42px); margin-bottom: 26px; }
   .team a, .advisors a { text-decoration: none; }
   .team strong, .advisors strong { display: block; font-weight: 640; }
-  .team strong { margin-top: 18px; font-size: 20px; }
-  .photo { display: block; overflow: hidden; border-radius: 50%; aspect-ratio: 1; }
+  .team strong { margin-top: 14px; font-size: 17px; }
+  .team a { font-size: 15px; line-height: 1.45; }
+  .photo { display: block; max-width: 176px; overflow: hidden; border-radius: 50%; aspect-ratio: 1; }
   .photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06) brightness(1.04); transition: filter .3s; }
   a:hover .photo img { filter: none; }
   .team a:hover strong, .advisors a:hover strong { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .18em; }
-  .people .second { margin-top: clamp(64px, 7vw, 104px); }
-  .advisors a { display: grid; grid-template-columns: 84px 1fr; gap: 18px; align-items: center; font-size: 16px; line-height: 1.4; }
+  .people .second { margin-top: clamp(52px, 5vw, 68px); }
+  .advisors a { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; font-size: 15px; line-height: 1.4; }
 
   @media (max-width: 860px) {
-    .about, .advisors { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; gap: 26px; }
     .statement { grid-column: auto; }
-    .about { gap: 28px; }
+    .advisors { grid-template-columns: 1fr 1fr; gap: 22px 20px; }
+  }
+  @media (max-width: 620px) {
     .team { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
-    .advisors { gap: 22px; }
+    .advisors { grid-template-columns: 1fr; }
   }
 </style>

@@ -24,16 +24,15 @@ const Figure = { evidence: CoveredPage, technical: FadingTriangle }[area]
 <style>
   .spots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
   .spot { position: relative; }
-  .figure { width: 88%; margin-bottom: clamp(18px, 2.2vw, 32px); }
-  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 16px; }
+  .figure { width: min(88%, 190px); margin-bottom: clamp(18px, 2vw, 24px); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 11px; font-size: 15px; }
   .tag { --tag: #fff; }
-  h3 { margin-top: 15px; font: 500 clamp(18px, 1.66vw, 27px)/1.22 var(--serif); letter-spacing: -0.012em; text-wrap: balance; }
+  h3 { margin-top: 13px; font: 500 clamp(18px, 1.4vw, 20px)/1.25 var(--serif); letter-spacing: -0.012em; text-wrap: balance; }
   h3 a { text-decoration: none; }
   h3 a::after { content: ''; position: absolute; inset: 0; }
   .spot:hover h3 a { text-decoration: underline; text-decoration-thickness: 1.5px; }
-  .authors { margin-top: 10px; font-size: 16px; line-height: 1.45; }
+  .authors { margin-top: 8px; font-size: 15px; line-height: 1.45; }
   @media (max-width: 1000px) {
-    .meta, .authors { font-size: 15px; }
     /* The date fits next to "Paper" but not next to "Blog post", and the titles should all start at the same height. */
     .meta { flex-direction: column; align-items: flex-start; }
   }

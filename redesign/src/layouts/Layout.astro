@@ -65,16 +65,18 @@ const inResearch = Astro.url.pathname.startsWith(url('/research'))
     --sky: #a9d3f2;
     --evidence: #b4dcc4;
     --technical: #cdbff3;
-    --gutter: clamp(20px, 4vw, 64px);
-    --gap: clamp(20px, 2.8vw, 44px);
-    --header: 88px;
+    /* The content never gets wider than this. In larger windows it stays in the middle, and only the colours run on. */
+    --page: 1120px;
+    --gutter: max(clamp(20px, 4vw, 48px), (100vw - var(--page)) / 2);
+    --gap: clamp(20px, 2.8vw, 36px);
+    --header: 76px;
     --sans: 'Archivo Variable', Helvetica, Arial, sans-serif;
     --serif: 'Source Serif 4 Variable', Georgia, serif;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; font: 400 17px/1.55 var(--sans); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; overflow-x: clip; }
+  body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; font: 400 16px/1.55 var(--sans); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; overflow-x: clip; }
   main { flex: 1 0 auto; }
   h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
   h1, h2 { font-family: var(--serif); font-weight: 430; font-optical-sizing: auto; letter-spacing: -0.022em; line-height: 1.08; text-wrap: balance; }
@@ -90,26 +92,25 @@ const inResearch = Astro.url.pathname.startsWith(url('/research'))
   .skip:focus { left: 0; }
   .keep { white-space: nowrap; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .tag { display: inline-block; border-radius: 99px; padding: 6px 13px 5px; font-size: 14px; font-weight: 520; line-height: 1.2; white-space: nowrap; color: var(--ink); background: var(--tag, var(--line)); }
+  .tag { display: inline-block; border-radius: 99px; padding: 5px 11px 4px; font-size: 13px; font-weight: 520; line-height: 1.2; white-space: nowrap; color: var(--ink); background: var(--tag, var(--line)); }
 </style>
 
 <style>
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--header); padding: 20px var(--gutter); background: var(--ground); box-shadow: 0 1px var(--ground); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--header); padding: 16px var(--gutter); background: var(--ground); box-shadow: 0 1px var(--ground); }
   .home { display: block; color: var(--ink); }
-  .home :global(.logo) { height: 42px; width: auto; }
-  .top nav { display: flex; gap: clamp(18px, 2.4vw, 36px); font-weight: 520; }
+  .home :global(.logo) { height: 38px; width: auto; }
+  .top nav { display: flex; gap: clamp(18px, 2.4vw, 32px); font-weight: 520; }
   .top nav a { text-decoration: none; padding: 6px 0; white-space: nowrap; }
   .top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
-  .end { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 44px var(--gutter); background: var(--ink); color: #fff; }
-  .end :global(.end-logo) { height: 42px; width: auto; }
-  .end ul { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 16px; }
+  .end { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 34px var(--gutter); background: var(--ink); color: #fff; }
+  .end :global(.end-logo) { height: 36px; width: auto; }
+  .end ul { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 15px; }
   .end a { text-decoration: none; }
   .end a:hover { text-decoration: underline; }
   .end :focus-visible { outline-color: #fff; }
   @media (max-width: 620px) {
     .top { gap: 16px; }
     .home :global(.logo) { height: 34px; }
-    .top nav { font-size: 16px; }
     /* Next to the logo with the name there is only room for two links. */
     .top .wide { display: none; }
   }

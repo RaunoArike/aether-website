@@ -15,7 +15,9 @@ const lines = 120 // more than any header needs; the rest is cut off
 </header>
 <style>
   .head {
-    --step: 18px; --rule: 3px; --slant: clamp(14px, 2.4vw, 34px); --stub: calc(var(--gutter) * .55);
+    --step: 16px; --rule: 3px; --slant: clamp(14px, 2.4vw, 26px);
+    /* how far the sheet sticks out to the left of the title */
+    --lead: clamp(9px, 1.8vw, 28px); --stub: calc(var(--gutter) - var(--lead));
     /* The sheet starts in the middle of a gap between two lines, */
     position: relative; padding: calc(2 * var(--step) + 10px) 0 calc(4 * var(--step)); background: var(--ground);
   }
@@ -24,11 +26,11 @@ const lines = 120 // more than any header needs; the rest is cut off
   .lines i { display: block; height: var(--step); border-top: var(--rule) solid var(--ink); }
   .sheet {
     position: relative; width: fit-content; max-width: calc(100% - 2 * var(--stub)); margin-left: var(--stub);
-    padding: 36px calc(var(--slant) + clamp(24px, 4vw, 60px)) 34px calc(var(--gutter) - var(--stub));
+    padding: 28px calc(var(--slant) + clamp(24px, 4vw, 44px)) 26px var(--lead);
   }
   /* and its height is rounded to whole steps so that it ends in one too. Otherwise a sliver of line would outline it. */
   .sheet::before { content: ''; position: absolute; inset: 0 0 auto; height: round(up, 100%, var(--step)); background: var(--ground); clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, calc(var(--slant) * .4) 100%); }
   .sheet > :global(*) { position: relative; }
-  h1 { font-size: clamp(56px, 9.5vw, 148px); font-weight: 420; letter-spacing: -0.034em; line-height: .92; }
-  .long h1 { font-size: clamp(34px, 5vw, 76px); letter-spacing: -0.026em; line-height: 1.02; max-width: 11em; text-wrap: pretty; }
+  h1 { font-size: clamp(54px, 5.6vw, 80px); font-weight: 420; letter-spacing: -0.034em; line-height: .92; }
+  .long h1 { font-size: clamp(33px, 3.6vw, 50px); letter-spacing: -0.026em; line-height: 1.04; max-width: 14em; text-wrap: pretty; }
 </style>

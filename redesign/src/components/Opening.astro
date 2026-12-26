@@ -9,13 +9,13 @@
 </section>
 <style>
   .opening { container-type: inline-size; background: var(--sky); overflow: clip; }
-  .stage { --r: min(9.4cqw, 15svh); --edge: calc(var(--gutter) + var(--r)); position: relative; height: clamp(280px, calc(100svh - var(--header)), 66cqw); }
+  .stage { --r: min(9.4cqw, 10svh, 92px); --edge: calc(var(--gutter) + var(--r)); --foot: clamp(20px, 4vw, 48px); position: relative; height: clamp(280px, 62svh, min(66cqw, 620px)); }
   i { position: absolute; width: calc(2 * var(--r)); aspect-ratio: 1; border-radius: 50%; background: var(--ink); }
   i:nth-child(-n + 2) { top: 0; }
-  i:nth-child(n + 3) { bottom: var(--gutter); }
+  i:nth-child(n + 3) { bottom: var(--foot); }
   i:nth-child(odd) { left: var(--gutter); }
   i:nth-child(even) { right: var(--gutter); }
-  .drift { position: absolute; inset: var(--r) var(--edge) calc(var(--r) + var(--gutter)); }
+  .drift { position: absolute; inset: var(--r) var(--edge) calc(var(--r) + var(--foot)); }
   .sheet { container-type: size; height: 100%; display: grid; place-items: center; background: var(--sky); transform: translate(var(--x, 0px), var(--y, 0px)); }
   h1 { font-weight: 420; font-size: min(24.8cqw, 51cqh); line-height: .83; letter-spacing: -0.036em; text-wrap: nowrap; padding-top: .02em; }
   @media (max-aspect-ratio: 4 / 5) {
