@@ -15,17 +15,24 @@ Needs Node 22.23.4 or newer. The deploy uses 24.
 - `src/data/publications.ts`, `src/data/people.ts`: past work, team, advisors
 - `src/content/posts/<slug>/index.mdx`: one folder per post, with its figures and data next to it
 - `src/layouts/Layout.astro`: header, footer, colours and type
-- `src/components/`: the opening, the spotlights and their figures, the header of the inner pages, a row of past work
+- `src/components/`: the opening, the spotlights and their figures, the header of the inner pages, a row of past work, the people
 - `src/pages/research/[...area].astro`: the full lists, `/research` for everything and one page per focus area
 
 ## The idea behind the look
 
-Kanizsa figures: a shape in the colour of the background, visible only where it covers something. The name on the home page is on such a sheet, so are the titles of the inner pages, and every spotlight has a figure of its own: a page with a sheet on it, or a triangle on discs. Two things keep it working:
+White paper, black ink and pieces of tinted film. A film can't be seen on the paper, but whatever ink it covers takes its colour, so you see a shape that isn't drawn: a frame around the name on the home page, a sheet on a page of text, a triangle on discs. That is a Kanizsa figure, like the logo. Blue is the colour of the site, green that of public evidence, violet that of technical alignment. A few things keep it working:
 
-- the sheet has exactly the colour of what is behind it (`--ground`)
-- its edges cut through discs or lines, and never run along one
+- the film blends with `mix-blend-mode: lighten`, which leaves only pure white alone, so everything under a film is `#fff` or ink. Inside an SVG the white has to be a `<rect>`, because Safari doesn't count a background
+- the edges of a film cut through discs or lines, and never run along one
+- a film never crosses a title: it covers all of it, as on the home page, or lies under the title's sheet, as on the inner pages
 
 No red, and no rings or concentric circles in the figures: together they looked like a warning sign with an eye.
+
+`public/preview.png` is the picture that shows up where a link to the site is shared.
+
+## Adding a person
+
+Put the photo into `src/assets/people/` and add an entry to `src/data/people.ts`. The order there is the order on the page. Then add a line to `src/lib/faces.ts` that says where in the photo the face is and how bright to print it, so that all faces have about the same size and tone. Without that line the whole photo shows, which also works.
 
 ## Adding a publication
 

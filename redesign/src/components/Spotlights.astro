@@ -3,18 +3,18 @@
 import type { Publication } from '@/data/publications'
 import type { AreaId } from '@/data/site'
 import { authorLine, formatDate, linksOf, titleHtml } from '@/lib/pubs'
-import CoveredPage from '@/components/CoveredPage.astro'
-import FadingTriangle from '@/components/FadingTriangle.astro'
+import FilmOnPage from '@/components/FilmOnPage.astro'
+import FilmOnDiscs from '@/components/FilmOnDiscs.astro'
 interface Props { area: AreaId; work: Publication[] }
 const { area, work } = Astro.props
-const Figure = { evidence: CoveredPage, technical: FadingTriangle }[area]
+const Figure = { evidence: FilmOnPage, technical: FilmOnDiscs }[area]
 ---
-<ul class="spots" aria-label="Selected work">
+<ul class:list={['spots', area]} aria-label="Selected work">
   {work.map((pub, i) => (
     <li class="spot">
       <div class="figure"><Figure n={i} /></div>
       <div>
-        <p class="meta"><span class="tag">{pub.kind}</span> <time datetime={pub.date}>{formatDate(pub.date)}</time></p>
+        <p class="meta"><span class="tag" style={`--tag: var(--${area})`}>{pub.kind}</span> <time datetime={pub.date}>{formatDate(pub.date)}</time></p>
         <h3><a href={linksOf(pub)[0].href} set:html={titleHtml(pub.title)} /></h3>
         <p class="authors">{authorLine(pub)}</p>
       </div>
@@ -24,20 +24,15 @@ const Figure = { evidence: CoveredPage, technical: FadingTriangle }[area]
 <style>
   .spots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
   .spot { position: relative; }
-  .figure { width: min(88%, 190px); margin-bottom: clamp(18px, 2vw, 24px); }
+  .figure { width: min(88%, 206px); margin-bottom: clamp(18px, 2vw, 24px); }
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 11px; font-size: 15px; }
-  .tag { --tag: #fff; }
   h3 { margin-top: 13px; font: 500 clamp(18px, 1.4vw, 20px)/1.25 var(--serif); letter-spacing: -0.012em; text-wrap: balance; }
   h3 a { text-decoration: none; }
   h3 a::after { content: ''; position: absolute; inset: 0; }
   .spot:hover h3 a { text-decoration: underline; text-decoration-thickness: 1.5px; }
   .authors { margin-top: 8px; font-size: 15px; line-height: 1.45; }
-  @media (max-width: 1000px) {
-    /* The date fits next to "Paper" but not next to "Blog post", and the titles should all start at the same height. */
-    .meta { flex-direction: column; align-items: flex-start; }
-  }
+  @media (max-width: 1000px) { .meta { flex-direction: column; align-items: flex-start; } }
   @media (max-width: 720px) {
-    /* Phones: one below the other, with the figure on the left. */
     .spots { grid-template-columns: 1fr; gap: 36px; }
     .spot { display: grid; grid-template-columns: clamp(80px, 24vw, 150px) minmax(0, 1fr); gap: clamp(18px, 5vw, 32px); }
     .figure { width: 100%; margin: 4px 0 0; }
@@ -45,18 +40,17 @@ const Figure = { evidence: CoveredPage, technical: FadingTriangle }[area]
     h3 { margin-top: 12px; font-size: 21px; }
   }
 
-  /* The figures wait until they are first seen: then the sheets slide onto their pages and the triangles make a turn. */
-  .spots :global(.cover) { transition: translate .9s cubic-bezier(.3, 0, .15, 1), rotate .9s cubic-bezier(.3, 0, .15, 1); }
-  .spots :global(.triangle polygon) { transition: rotate 1.6s cubic-bezier(.55, 0, .2, 1); }
-  .waiting :global(.cover) { translate: var(--away); rotate: var(--turn); }
-  .waiting :global(.triangle polygon) { rotate: -120deg; }
+  /* The films come in when a figure is first seen, and lift while the pointer is on it. */
+  .spots :global(.sheet) { transition: translate .9s cubic-bezier(.3, 0, .15, 1), rotate 1.2s cubic-bezier(.45, 0, .15, 1); }
+  .evidence .waiting :global(.sheet) { translate: var(--away); }
+  .technical .waiting :global(.sheet) { rotate: calc(-1 * var(--step)); }
   @media (hover: hover) {
-    .spot:hover :global(.cover) { translate: var(--away); rotate: var(--turn); }
-    .spot:hover :global(.triangle polygon) { rotate: 120deg; }
+    .evidence .spot:hover :global(.sheet) { translate: var(--away); }
+    .technical .spot:hover :global(.sheet) { rotate: var(--step); }
   }
-  .spot:has(a:focus-visible) :global(.cover) { translate: var(--away); rotate: var(--turn); }
-  .spot:has(a:focus-visible) :global(.triangle polygon) { rotate: 120deg; }
-  @media (prefers-reduced-motion: reduce) { .spots :global(.cover), .spots :global(.triangle polygon) { transition: none; } }
+  .evidence .spot:has(a:focus-visible) :global(.sheet) { translate: var(--away); }
+  .technical .spot:has(a:focus-visible) :global(.sheet) { rotate: var(--step); }
+  @media (prefers-reduced-motion: reduce) { .spots :global(.sheet) { transition: none; } }
 </style>
 <script>
   const seen = new IntersectionObserver(entries =>

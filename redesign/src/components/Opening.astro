@@ -1,63 +1,76 @@
 ---
-// The opening. Four discs, and the name on a sheet in the colour of the ground: you only see the sheet where it covers a disc.
+// The opening: two large discs at opposite corners and a film from one to the other, large enough for the whole name.
+// The name takes the film's colour, and the discs show where the film ends.
 ---
 <section class="opening">
   <div class="stage">
-    <i></i><i></i><i></i><i></i>
-    <div class="drift"><div class="sheet"><h1>Aether <br />Research</h1></div></div>
+    <i></i><i></i>
+    <div class="name frame lags"><h1>Aether <br />Research</h1></div>
+    <div class="over lags" aria-hidden="true"><div class="sheet frame"></div></div>
   </div>
 </section>
 <style>
-  .opening { container-type: inline-size; background: var(--sky); overflow: clip; }
-  .stage { --r: min(9.4cqw, 10svh, 92px); --edge: calc(var(--gutter) + var(--r)); --foot: clamp(20px, 4vw, 48px); position: relative; height: clamp(280px, 62svh, min(66cqw, 620px)); }
-  i { position: absolute; width: calc(2 * var(--r)); aspect-ratio: 1; border-radius: 50%; background: var(--ink); }
-  i:nth-child(-n + 2) { top: 0; }
-  i:nth-child(n + 3) { bottom: var(--foot); }
-  i:nth-child(odd) { left: var(--gutter); }
-  i:nth-child(even) { right: var(--gutter); }
-  .drift { position: absolute; inset: var(--r) var(--edge) calc(var(--r) + var(--foot)); }
-  .sheet { container-type: size; height: 100%; display: grid; place-items: center; background: var(--sky); transform: translate(var(--x, 0px), var(--y, 0px)); }
-  h1 { font-weight: 420; font-size: min(24.8cqw, 51cqh); line-height: .83; letter-spacing: -0.036em; text-wrap: nowrap; padding-top: .02em; }
+  .opening { container-type: inline-size; }
+  /* All sizes in units of --u, which follow the window: the middles of the discs lie --dx and --dy from the middle of the
+     stage, the film is --w wide and --h high. */
+  .stage {
+    --u: min(100cqw / 1180, 66svh / 560, 1px);
+    --dx: calc(486 * var(--u)); --dy: calc(134 * var(--u)); --r: calc(140 * var(--u));
+    --w: calc(1012 * var(--u)); --h: calc(334 * var(--u)); --tilt: -3.5deg; --lag: .3;
+    position: relative; isolation: isolate; overflow: clip; height: calc(556 * var(--u)); background: #fff;
+  }
+  i { position: absolute; left: 50%; top: 50%; width: calc(2 * var(--r)); aspect-ratio: 1; margin: calc(-1 * var(--r)); border-radius: 50%; background: var(--ink); translate: var(--dx) calc(-1 * var(--dy)); }
+  i:first-child { translate: calc(-1 * var(--dx)) var(--dy); }
+  .frame { position: absolute; left: calc(50% - var(--w) / 2); top: calc(50% - var(--h) / 2); width: var(--w); height: var(--h); }
+  .name { display: grid; place-items: center; }
+  h1 { font-size: calc(162 * var(--u)); font-weight: 420; line-height: .83; letter-spacing: -0.036em; text-wrap: nowrap; padding-top: .02em; }
+  /* The film lies on discs and name. The blend has to sit on this layer: inside it, there is nothing to blend with. */
+  .over { position: absolute; inset: 0; mix-blend-mode: lighten; pointer-events: none; }
+  .sheet { background: var(--film); transform: translate(var(--x, 0px), var(--y, 0px)) rotate(calc(var(--tilt) + var(--t, 0deg))); }
   @media (max-aspect-ratio: 4 / 5) {
-    /* Upright screens: the discs touch the sides of the screen and the sheet gets taller. */
-    .stage { --r: 14cqw; --edge: var(--r); height: min(calc(100svh - var(--header) - 40px), 128cqw); }
-    i:nth-child(odd) { left: 0; }
-    i:nth-child(even) { right: 0; }
-    h1 { font-size: 26.5cqw; line-height: .88; }
+    /* Upright screens: one disc above the name and one below. No lag here, it would push the name into the lower disc. */
+    .stage {
+      --u: min(100cqw / 390, (100svh - var(--header) - 60px) / 500);
+      --dx: calc(135 * var(--u)); --dy: calc(161 * var(--u)); --r: calc(84 * var(--u));
+      --w: calc(310 * var(--u)); --h: calc(336 * var(--u)); --lag: 0;
+      height: calc(498 * var(--u));
+    }
+    h1 { font-size: calc(78 * var(--u)); line-height: .88; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    /* The sheet slides in over the discs and takes a bite out of each. */
-    .sheet { animation: arrive 1.5s cubic-bezier(.16, .8, .2, 1) .2s backwards; }
-    @keyframes arrive { from { translate: 0 100svh; } }
-    /* While scrolling away it lags behind, so the discs become whole again. */
+    /* The film slides in along its own direction, and whatever it passes over takes its colour. */
+    .sheet { animation: arrive 1.6s cubic-bezier(.2, .7, .15, 1) .2s backwards; }
+    @keyframes arrive { from { translate: calc(-1 * cos(var(--tilt)) * 100cqw) calc(-1 * sin(var(--tilt)) * 100cqw); } }
+    /* While scrolling away, film and name lag behind together, so the discs come out from under the film. */
     @supports (animation-timeline: scroll()) {
-      .drift { animation: drift linear both; }
+      .lags { animation: lag linear both; }
       /* In a rule of its own: the minifier folds the timeline into the shorthand above, which browsers then reject. */
-      .stage .drift { animation-timeline: scroll(root); animation-range: 0 100svh; }
-      @keyframes drift { to { translate: 0 30%; } }
+      .stage .lags { animation-timeline: scroll(root); animation-range: 0 100svh; }
+      @keyframes lag { to { translate: 0 calc(var(--lag) * var(--h)); } }
     }
   }
 </style>
 <script>
-  // With a mouse, the sheet leans a little towards the pointer.
-  const sheet = document.querySelector<HTMLElement>('.sheet')
-  if (sheet && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const stage = sheet.closest<HTMLElement>('.opening')!
-    const target = { x: 0, y: 0 }, now = { x: 0, y: 0 }
+  // With a mouse, the film leans a little towards the pointer: up to 13px to a side, 7px up or down and half a degree.
+  // Not more, or its edge would cross the name.
+  const stage = document.querySelector<HTMLElement>('.stage')
+  if (stage && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const target = { x: 0, y: 0, t: 0 }, now = { x: 0, y: 0, t: 0 }
     let frame = 0
     const step = () => {
-      now.x += (target.x - now.x) * 0.07
-      now.y += (target.y - now.y) * 0.07
-      sheet.style.setProperty('--x', `${now.x.toFixed(2)}px`)
-      sheet.style.setProperty('--y', `${now.y.toFixed(2)}px`)
-      frame = Math.abs(target.x - now.x) + Math.abs(target.y - now.y) > 0.05 ? requestAnimationFrame(step) : 0
+      let left = 0
+      for (const k of ['x', 'y', 't'] as const) { now[k] += (target[k] - now[k]) * 0.07; left += Math.abs(target[k] - now[k]) }
+      stage.style.setProperty('--x', `${now.x.toFixed(2)}px`)
+      stage.style.setProperty('--y', `${now.y.toFixed(2)}px`)
+      stage.style.setProperty('--t', `${now.t.toFixed(3)}deg`)
+      frame = left > 0.05 ? requestAnimationFrame(step) : 0
     }
-    const lean = (x: number, y: number) => { target.x = x; target.y = y; if (!frame) frame = requestAnimationFrame(step) }
+    const lean = (x: number, y: number, t: number) => { Object.assign(target, { x, y, t }); if (!frame) frame = requestAnimationFrame(step) }
     stage.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return
-      const box = stage.getBoundingClientRect()
-      lean(((e.clientX - box.left) / box.width - 0.5) * 48, ((e.clientY - box.top) / box.height - 0.5) * 36)
+      const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5
+      lean(x * 26, y * 14, x * y * 2)
     })
-    stage.addEventListener('pointerleave', () => lean(0, 0))
+    stage.addEventListener('pointerleave', () => lean(0, 0, 0))
   }
 </script>

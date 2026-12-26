@@ -1,5 +1,7 @@
 ---
 // The page around every page: head tags, header, footer, and the styles everything shares.
+// The look is white paper, black ink and pieces of tinted film. A film can't be seen on the paper, but whatever ink it
+// covers takes its colour: letters, lines, discs, photos. Each focus area has a film of its own colour.
 import '@fontsource-variable/archivo/standard.css'
 import '@fontsource-variable/archivo/standard-italic.css'
 import '@fontsource-variable/source-serif-4/opsz.css'
@@ -10,12 +12,10 @@ import { url } from '@/lib/url'
 interface Props {
   title?: string
   description?: string
-  /** Colour behind the header, so it runs into whatever comes first on the page. */
-  ground?: string
   /** On the home page the name is set large right below, so the header shows the symbol alone. */
   home?: boolean
 }
-const { title, description = siteDescription, ground = 'var(--paper)', home = false } = Astro.props
+const { title, description = siteDescription, home = false } = Astro.props
 const fullTitle = title ? `${title} | Aether Research` : 'Aether Research'
 const inResearch = Astro.url.pathname.startsWith(url('/research'))
 ---
@@ -37,7 +37,7 @@ const inResearch = Astro.url.pathname.startsWith(url('/research'))
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="top" style={`--ground: ${ground}`}>
+    <header class="top">
       <a class="home" href={url('/')} aria-label="Aether Research, home"><Logo symbolOnly={home} /></a>
       <nav aria-label="Main">
         <a href={url('/research/')} aria-current={inResearch ? 'page' : undefined}>Research</a>
@@ -60,11 +60,11 @@ const inResearch = Astro.url.pathname.startsWith(url('/research'))
     --ink: #0f1420;
     --soft: #535a68;
     --line: #d5d9e0;
-    --paper: #ffffff;
-    --sky: #a9d3f2;
-    --evidence: #b4dcc4;
-    --technical: #cdbff3;
-    /* The content never gets wider than this. In larger windows it stays in the middle, and only the colours run on. */
+    /* The films. All of them are dark enough for large text; the blue one, which covers small text too, for any. */
+    --film: #1570f2; --film-evidence: #10a267; --film-technical: #7b55ff;
+    /* What tags and filters use: the same colours, thinned. */
+    --all: #cfe2ff; --evidence: #c4ecd9; --technical: #ddd4ff;
+    /* The content never gets wider than this. In larger windows it stays in the middle. */
     --page: 1120px;
     --gutter: max(clamp(20px, 4vw, 48px), (100vw - var(--page)) / 2);
     --gap: clamp(20px, 2.8vw, 36px);
@@ -75,7 +75,7 @@ const inResearch = Astro.url.pathname.startsWith(url('/research'))
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; font: 400 16px/1.55 var(--sans); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; overflow-x: clip; }
+  body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; font: 400 16px/1.55 var(--sans); color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; overflow-x: clip; }
   main { flex: 1 0 auto; }
   h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
   h1, h2 { font-family: var(--serif); font-weight: 430; font-optical-sizing: auto; letter-spacing: -0.022em; line-height: 1.08; text-wrap: balance; }
@@ -91,22 +91,26 @@ const inResearch = Astro.url.pathname.startsWith(url('/research'))
   .skip:focus { left: 0; }
   .keep { white-space: nowrap; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .tag { display: inline-block; border-radius: 99px; padding: 5px 11px 4px; font-size: 13px; font-weight: 520; line-height: 1.2; white-space: nowrap; color: var(--ink); background: var(--tag, var(--line)); }
+  /* A film changes ink and leaves paper alone: every channel takes the lighter of the two colours. */
+  .film { background: var(--film); mix-blend-mode: lighten; pointer-events: none; }
+  .tag { display: inline-block; border-radius: 99px; padding: 5px 11px 4px; font-size: 13px; font-weight: 520; line-height: 1.2; white-space: nowrap; background: var(--tag, var(--all)); }
+  .button { display: inline-block; padding: 12px 22px 13px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 560; line-height: 1.2; text-decoration: none; box-shadow: inset 0 0 0 1.5px var(--ink); transition: background .15s, color .15s; }
+  .button:hover { background: #fff; color: var(--ink); }
 </style>
 
 <style>
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--header); padding: 16px var(--gutter); background: var(--ground); box-shadow: 0 1px var(--ground); }
-  .home { display: block; color: var(--ink); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--header); padding: 16px var(--gutter); }
+  .home { display: block; }
   .home :global(.logo) { height: 38px; width: auto; }
   .top nav { display: flex; gap: clamp(18px, 2.4vw, 32px); font-weight: 520; }
   .top nav a { text-decoration: none; padding: 6px 0; white-space: nowrap; }
   .top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
-  .end { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 34px var(--gutter); background: var(--ink); color: #fff; }
+
+  .end { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; margin: 0 var(--gutter); padding: 34px 0 40px; border-top: 1.5px solid var(--ink); }
   .end :global(.end-logo) { height: 36px; width: auto; }
   .end ul { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 15px; }
   .end a { text-decoration: none; }
   .end a:hover { text-decoration: underline; }
-  .end :focus-visible { outline-color: #fff; }
   @media (max-width: 620px) {
     .top { gap: 16px; }
     .home :global(.logo) { height: 34px; }

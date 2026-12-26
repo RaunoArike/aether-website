@@ -1,0 +1,47 @@
+---
+// Team and advisors, each photo under a film of its own. Pointing at one slides the film away.
+import { Image } from 'astro:assets'
+import { advisors, team } from '@/data/people'
+import { faceCrop } from '@/lib/faces'
+---
+<section class="people" id="people">
+  <h2>Team</h2>
+  <ul class="team">
+    {team.map(p => (
+      <li><a href={p.url}><span class="photo"><Image src={p.img} alt="" width={Math.min(p.img.width, 800)} style={faceCrop(p, .48)} /></span><strong>{p.name}</strong><span>{p.role}</span></a></li>
+    ))}
+  </ul>
+  <h2 class="second">Advisors</h2>
+  <ul class="advisors">
+    {advisors.map(p => (
+      <li><a href={p.url}><span class="photo"><Image src={p.img} alt="" width={Math.min(p.img.width, 300)} style={faceCrop(p, .54)} /></span><span><strong>{p.name}</strong><span>{p.role}</span></span></a></li>
+    ))}
+  </ul>
+</section>
+<style>
+  .people { padding: clamp(60px, 6vw, 84px) var(--gutter) clamp(68px, 7vw, 100px); }
+  h2 { font-size: clamp(32px, 2.8vw, 42px); margin-bottom: 26px; }
+  .team, .advisors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+  a { text-decoration: none; }
+  strong { display: block; font-weight: 640; }
+  .team strong { margin-top: 14px; font-size: 17px; }
+  .team a { font-size: 15px; line-height: 1.45; }
+  .photo { position: relative; isolation: isolate; display: block; width: 100%; max-width: 184px; aspect-ratio: 1; overflow: hidden; clip-path: circle(); }
+  .photo :global(img) { filter: var(--print); transition: filter .4s; }
+  .photo::after { content: ''; position: absolute; inset: -30% -12%; background: var(--film); mix-blend-mode: screen; rotate: -9.5deg; transition: translate .5s cubic-bezier(.35, 0, .2, 1); }
+  @media (hover: hover) {
+    a:hover .photo :global(img) { filter: none; }
+    a:hover .photo::after { translate: 0 118%; }
+  }
+  a:focus-visible .photo :global(img) { filter: none; }
+  a:focus-visible .photo::after { translate: 0 118%; }
+  a:hover strong { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .18em; }
+  .second { margin-top: clamp(52px, 5vw, 68px); }
+  .advisors a { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; font-size: 15px; line-height: 1.4; }
+  @media (max-width: 860px) { .advisors { grid-template-columns: 1fr 1fr; gap: 22px 20px; } }
+  @media (max-width: 620px) {
+    .team { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+    .advisors { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .photo::after, .photo :global(img) { transition: none; } }
+</style>

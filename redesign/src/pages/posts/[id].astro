@@ -11,7 +11,7 @@ const { Content, headings } = await render(post)
 const { title, date, authors, summary, venue, links, notice } = post.data
 const area = areaById[post.data.area]
 ---
-<Article title={title} description={summary} notice={notice} ground={`var(--${area.id})`} headings={headings}>
+<Article title={title} description={summary} film={`var(--film-${area.id})`} mark={`var(--${area.id})`} notice={notice} headings={headings}>
   <p slot="above" class="above"><a href={url(`/research/${area.slug}/`)}>{area.short}</a></p>
   <div slot="below" class="below">
     <p class="summary">{summary}</p>

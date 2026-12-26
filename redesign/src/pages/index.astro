@@ -1,80 +1,39 @@
 ---
-import { Image } from 'astro:assets'
 import Layout from '@/layouts/Layout.astro'
 import Opening from '@/components/Opening.astro'
 import Spotlights from '@/components/Spotlights.astro'
+import People from '@/components/People.astro'
 import { about, areas } from '@/data/site'
-import { advisors, team } from '@/data/people'
 import { allWork } from '@/lib/pubs'
 import { url } from '@/lib/url'
 
 const spotlights = (await allWork()).filter(p => p.spotlight)
 ---
-<Layout ground="var(--sky)" home>
+<Layout home>
   <Opening />
-
   <section class="about">
     <p class="intro">{about.intro}</p>
     <p class="statement">{about.statement}</p>
   </section>
-
-  <div id="focus">
-    {areas.map(area => (
-      <section class="area" style={`--ground: var(--${area.id})`} aria-labelledby={area.id}>
-        <h2 id={area.id}>{area.name}</h2>
-        <Spotlights area={area.id} work={spotlights.filter(p => p.area === area.id).slice(0, 4)} />
-        <a class="button" href={url(`/research/${area.slug}/`)}>All {area.short.toLowerCase()} work</a>
-      </section>
-    ))}
-  </div>
-
-  <section class="people" id="people">
-    <h2>Team</h2>
-    <ul class="team">
-      {team.map(p => (
-        <li><a href={p.url}><span class="photo"><Image src={p.img} alt="" width={640} height={640} fit="cover" /></span><strong>{p.name}</strong><span>{p.role}</span></a></li>
-      ))}
-    </ul>
-    <h2 class="second">Advisors</h2>
-    <ul class="advisors">
-      {advisors.map(p => (
-        <li><a href={p.url}><span class="photo"><Image src={p.img} alt="" width={240} height={240} fit="cover" /></span><span><strong>{p.name}</strong><span>{p.role}</span></span></a></li>
-      ))}
-    </ul>
-  </section>
+  {areas.map(area => (
+    <section class="area" aria-labelledby={area.id}>
+      <h2 id={area.id}>{area.name}</h2>
+      <Spotlights area={area.id} work={spotlights.filter(p => p.area === area.id).slice(0, 4)} />
+      <a class="button" href={url(`/research/${area.slug}/`)}>All {area.short.toLowerCase()} work</a>
+    </section>
+  ))}
+  <People />
 </Layout>
 <style>
   /* Everything below the opening sits on the same four columns. */
-  .about, .team, .advisors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
-  .about { padding: clamp(60px, 6vw, 84px) var(--gutter) clamp(64px, 6.6vw, 92px); align-items: start; }
+  .about { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); align-items: start; padding: clamp(40px, 4vw, 56px) var(--gutter) clamp(64px, 6.6vw, 92px); }
   .intro { font-size: 17px; line-height: 1.5; padding-top: .35em; }
   .statement { grid-column: 2 / 5; font: 400 clamp(29px, 2.5vw, 36px)/1.2 var(--serif); font-optical-sizing: auto; letter-spacing: -0.02em; text-wrap: pretty; }
-
-  .area { background: var(--ground); padding: clamp(50px, 5vw, 72px) var(--gutter) clamp(54px, 5.2vw, 76px); }
+  .area { padding: clamp(50px, 5vw, 72px) var(--gutter); }
   .area h2 { font-size: clamp(32px, 2.8vw, 42px); margin-bottom: clamp(32px, 3.2vw, 44px); }
-  .button { display: inline-block; margin-top: clamp(34px, 3.2vw, 44px); padding: 12px 22px 13px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 560; line-height: 1.2; text-decoration: none; transition: background .15s, color .15s; }
-  .button:hover { background: #fff; color: var(--ink); }
-
-  .people { padding: clamp(60px, 6vw, 84px) var(--gutter) clamp(68px, 7vw, 100px); }
-  .people h2 { font-size: clamp(32px, 2.8vw, 42px); margin-bottom: 26px; }
-  .team a, .advisors a { text-decoration: none; }
-  .team strong, .advisors strong { display: block; font-weight: 640; }
-  .team strong { margin-top: 14px; font-size: 17px; }
-  .team a { font-size: 15px; line-height: 1.45; }
-  .photo { display: block; max-width: 176px; overflow: hidden; border-radius: 50%; aspect-ratio: 1; }
-  .photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06) brightness(1.04); transition: filter .3s; }
-  a:hover .photo img { filter: none; }
-  .team a:hover strong, .advisors a:hover strong { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .18em; }
-  .people .second { margin-top: clamp(52px, 5vw, 68px); }
-  .advisors a { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; font-size: 15px; line-height: 1.4; }
-
+  .button { margin-top: clamp(34px, 3.2vw, 44px); }
   @media (max-width: 860px) {
     .about { grid-template-columns: 1fr; gap: 26px; }
     .statement { grid-column: auto; }
-    .advisors { grid-template-columns: 1fr 1fr; gap: 22px 20px; }
-  }
-  @media (max-width: 620px) {
-    .team { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
-    .advisors { grid-template-columns: 1fr; }
   }
 </style>

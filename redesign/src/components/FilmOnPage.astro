@@ -1,0 +1,23 @@
+---
+// Figure for public evidence: a page of text with a film lying on it.
+interface Props { n: number }
+const bar = 18, step = 34
+const pages = [
+  { lines: [272, 292, 256, 300, 282, 268, 294, 286, 300, 264, 188], sheet: { x: 61, y: 145, w: 124, h: 171, turn: -8 }, away: [250, -10] },
+  { lines: [168, 0, 300, 278, 290, 262, 300, 284, 270, 288, 232], sheet: { x: 76, y: 75, w: 135, h: 139, turn: 6 }, away: [-250, 20] },
+  { lines: [300, 280, 292, 274, 296, 300, 270, 288, 300, 252, 160], sheet: { x: 65, y: 51, w: 129, h: 187, turn: 21 }, away: [250, 30] },
+  { lines: [240, 292, 290, 300, 272, 296, 284, 300, 290, 276, 150], sheet: { x: 78, y: 61, w: 146, h: 168, turn: -36 }, away: [-270, 0] },
+]
+const { lines, sheet: s, away: [dx, dy] } = pages[Astro.props.n % pages.length]
+---
+<svg viewBox="0 0 300 358" aria-hidden="true">
+  <rect class="paper" width="300" height="358" />
+  {lines.map((w, i) => w > 0 && <rect y={i * step} width={w} height={bar} />)}
+  <rect class="sheet" x={s.x} y={s.y} width={s.w} height={s.h} style={`--turn: ${s.turn}deg; --away: ${dx}px ${dy}px; transform-origin: ${s.x + s.w / 2}px ${s.y + s.h / 2}px`} />
+</svg>
+<style>
+  svg { width: 100%; height: auto; overflow: hidden; fill: var(--ink); isolation: isolate; }
+  /* The film needs white under it to vanish there. Safari doesn't count a background of the <svg> itself. */
+  .paper { fill: #fff; }
+  .sheet { fill: var(--film-evidence); mix-blend-mode: lighten; rotate: var(--turn); }
+</style>

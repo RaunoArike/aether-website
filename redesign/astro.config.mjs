@@ -10,4 +10,7 @@ export default defineConfig({
   // Astro 7 strips whitespace between inline elements by default, which glues words together in prose.
   compressHTML: true,
   devToolbar: { enabled: false },
+  // Astro lets the minifier write CSS for the very latest browsers only. It then folds an underline and its thickness into
+  // a shorthand that Safari rejects, and the underline is gone. These are Vite's own defaults.
+  vite: { build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] } },
 })

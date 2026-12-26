@@ -1,16 +1,17 @@
 ---
-// Header of every page below the home page. Same idea as the opening: the title is on a sheet in the colour of the
-// ground, and here the sheet lies on a set of lines.
-interface Props { title: string; ground?: string; long?: boolean }
-const { title, ground = 'var(--sky)', long = false } = Astro.props
+// Header of every page below the home page. The title lies on a sheet of paper among lines. A film reaches under that
+// sheet from the right: it colours the lines next to the paper, never the title.
+interface Props { title: string; film?: string; long?: boolean }
+const { title, film, long = false } = Astro.props
 const lines = 120 // more than any header needs; the rest is cut off
 ---
-<header class:list={['head', { long }]} style={`--ground: ${ground}`}>
+<header class:list={['head', { long }]} style={film && `--film: ${film}`}>
   <div class="lines" aria-hidden="true">{Array.from({ length: lines }, () => <i />)}</div>
   <div class="sheet">
     <slot name="above" />
     <h1>{title}</h1>
     <slot name="below" />
+    <div class="film" aria-hidden="true"></div>
   </div>
 </header>
 <style>
@@ -19,18 +20,20 @@ const lines = 120 // more than any header needs; the rest is cut off
     /* how far the sheet sticks out to the left of the title */
     --lead: clamp(9px, 1.8vw, 28px); --stub: calc(var(--gutter) - var(--lead));
     /* The sheet starts in the middle of a gap between two lines, */
-    position: relative; padding: calc(2 * var(--step) + 10px) 0 calc(4 * var(--step)); background: var(--ground);
+    position: relative; isolation: isolate; overflow: clip; padding: calc(2 * var(--step) + 10px) 0 calc(4 * var(--step)); background: #fff;
   }
-  /* Borders and not a gradient: browsers round them to whole pixels, so all lines are equally thick at any zoom. */
   .lines { position: absolute; inset: 0 0 auto; height: calc(round(down, 100%, var(--step)) - var(--step) + var(--rule)); overflow: hidden; }
+  /* Borders and not a gradient: browsers round them to whole pixels, so all lines are equally thick at any zoom. */
   .lines i { display: block; height: var(--step); border-top: var(--rule) solid var(--ink); }
-  .sheet {
-    position: relative; width: fit-content; max-width: calc(100% - 2 * var(--stub)); margin-left: var(--stub);
-    padding: 28px calc(var(--slant) + clamp(24px, 4vw, 44px)) 26px var(--lead);
-  }
+  .sheet { position: relative; width: fit-content; max-width: calc(100% - 2 * var(--stub)); margin-left: var(--stub); padding: 28px calc(var(--slant) + clamp(24px, 4vw, 44px)) 26px var(--lead); }
   /* and its height is rounded to whole steps so that it ends in one too. Otherwise a sliver of line would outline it. */
-  .sheet::before { content: ''; position: absolute; inset: 0 0 auto; height: round(up, 100%, var(--step)); background: var(--ground); clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, calc(var(--slant) * .4) 100%); }
-  .sheet > :global(*) { position: relative; }
+  .sheet::before { content: ''; position: absolute; inset: 0 0 auto; height: round(up, 100%, var(--step)); z-index: 1; background: #fff; clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, calc(var(--slant) * .4) 100%); }
+  .sheet > :global(:not(.film)) { position: relative; z-index: 1; }
+  /* All four corners of the film lie on lines, so the whole sheet can be made out. */
+  .film { position: absolute; width: clamp(150px, 27vw, 372px); height: 148px; left: calc(100% - clamp(96px, 14vw, 178px)); top: calc(50% - 74px); rotate: -9.5deg; }
+  .long .film { height: min(58%, 250px); top: 20%; width: 320px; left: calc(100% + 34px); }
+  @media (max-width: 1240px) { .long .film { width: 44vw; left: 66%; } }
+  @media (max-width: 620px) { .film { width: 60vw; left: 44%; } }
   h1 { font-size: clamp(54px, 5.6vw, 80px); font-weight: 420; letter-spacing: -0.034em; line-height: .92; }
   .long h1 { font-size: clamp(33px, 3.6vw, 50px); letter-spacing: -0.026em; line-height: 1.04; max-width: 14em; text-wrap: pretty; }
 </style>

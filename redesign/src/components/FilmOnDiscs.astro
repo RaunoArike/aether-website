@@ -1,0 +1,30 @@
+---
+// Figure for technical alignment: two, three, four or five discs and one piece of film with a corner on each of them.
+// The corners lie in the outer half of the discs, so that they show a shape and don't look like pie charts.
+interface Props { n: number }
+const figures = [
+  { corners: 2, from: -33, cy: 146, r: 66, out: 97 },
+  { corners: 3, from: -90, cy: 170, r: 62, out: 98, tip: 34 },
+  { corners: 4, from: 45, cy: 146, r: 53, out: 102, tip: 27 },
+  { corners: 5, from: -90, cy: 155, r: 43, out: 103, tip: 22 },
+]
+const { corners, from, cy, r, out, tip = 0 } = figures[Astro.props.n % figures.length]
+const cx = 150
+const at = (i: number, d: number) => { const a = ((from + (i * 360) / corners) * Math.PI) / 180; return [cx + d * Math.cos(a), cy + d * Math.sin(a)].map(v => v.toFixed(2)) }
+const all = Array.from({ length: corners }, (_, i) => i)
+const strip = { w: 2 * (out + 24), h: 64 }
+---
+<svg viewBox="0 0 300 292" aria-hidden="true" style={`--step: ${360 / corners}deg`}>
+  <rect class="paper" width="300" height="292" />
+  {all.map(i => { const [x, y] = at(i, out); return <circle cx={x} cy={y} r={r} /> })}
+  <g class="sheet" style={`transform-origin: ${cx}px ${cy}px`}>
+    {corners === 2
+      ? <rect x={cx - strip.w / 2} y={cy - strip.h / 2} width={strip.w} height={strip.h} transform={`rotate(${from} ${cx} ${cy})`} />
+      : <polygon points={all.map(i => at(i, out + tip).join(',')).join(' ')} />}
+  </g>
+</svg>
+<style>
+  svg { width: 100%; height: auto; fill: var(--ink); isolation: isolate; }
+  .paper { fill: #fff; } /* see FilmOnPage */
+  .sheet { fill: var(--film-technical); mix-blend-mode: lighten; }
+</style>
