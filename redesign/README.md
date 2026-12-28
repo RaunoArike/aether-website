@@ -20,11 +20,12 @@ Needs Node 22.23.4 or newer. The deploy uses 24.
 
 ## The idea behind the look
 
-White paper, black ink and pieces of tinted film. A film can't be seen on the paper, but whatever ink it covers takes its colour, so you see a shape that isn't drawn: a frame around the name on the home page, a sheet on a page of text, a triangle on discs. That is a Kanizsa figure, like the logo. Blue is the colour of the site, green that of public evidence, violet that of technical alignment. A few things keep it working:
+White paper, black ink and pieces of tinted film. A film can't be seen on the paper, but whatever ink it covers takes its colour, so you see a shape that isn't drawn: a sheet behind the name on the home page, a sheet on a page of text, a triangle on discs. That is a Kanizsa figure, like the logo. Blue is the colour of the site, green that of public evidence, violet that of technical alignment. A few things keep it working:
 
 - the film blends with `mix-blend-mode: lighten`, which leaves only pure white alone, so everything under a film is `#fff` or ink. Inside an SVG the white has to be a `<rect>`, because Safari doesn't count a background
 - the edges of a film cut through discs or lines, and never run along one
-- a film never crosses a title: it covers all of it, as on the home page, or lies under the title's sheet, as on the inner pages
+- a film never colours a title: the title lies on top and stays black
+- the opening of the home page is the other way round: a black sheet on two blue discs
 
 No red, and no rings or concentric circles in the figures: together they looked like a warning sign with an eye.
 

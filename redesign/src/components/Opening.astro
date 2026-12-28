@@ -1,12 +1,14 @@
 ---
-// The opening: two large discs at opposite corners and a film from one to the other, large enough for the whole name.
-// The name takes the film's colour, and the discs show where the film ends.
+// The opening: two large blue discs at opposite corners and a black sheet from one to the other, large enough for the
+// whole name. Only the discs show the sheet. They are windows: a blue ground, the sheet on it, and over both the paper
+// with two holes.
 ---
 <section class="opening">
   <div class="stage">
-    <i></i><i></i>
+    <div class="ground"></div>
+    <div class="under lags"><div class="sheet frame"></div></div>
+    <div class="paper"><i></i><i></i></div>
     <div class="name frame lags"><h1>Aether <br />Research</h1></div>
-    <div class="over lags" aria-hidden="true"><div class="sheet frame"></div></div>
   </div>
 </section>
 <style>
@@ -24,9 +26,11 @@
   .frame { position: absolute; left: calc(50% - var(--w) / 2); top: calc(50% - var(--h) / 2); width: var(--w); height: var(--h); }
   .name { display: grid; place-items: center; }
   h1 { font-size: calc(162 * var(--u)); font-weight: 420; line-height: .83; letter-spacing: -0.036em; text-wrap: nowrap; padding-top: .02em; }
-  /* The film lies on discs and name. The blend has to sit on this layer: inside it, there is nothing to blend with. */
-  .over { position: absolute; inset: 0; mix-blend-mode: lighten; pointer-events: none; }
-  .sheet { background: var(--film); transform: translate(var(--x, 0px), var(--y, 0px)) rotate(calc(var(--tilt) + var(--t, 0deg))); }
+  /* Blending keeps the lighter colour: white paper stays white, and through its black discs one sees what lies below. */
+  .paper { position: absolute; inset: 0; background: #fff; mix-blend-mode: lighten; }
+  .ground { position: absolute; inset: 1px 0; background: var(--film); }
+  .under { position: absolute; inset: 0; }
+  .sheet { background: var(--ink); transform: translate(var(--x, 0px), var(--y, 0px)) rotate(calc(var(--tilt) + var(--t, 0deg))); }
   @media (max-aspect-ratio: 4 / 5) {
     /* Upright screens: one disc above the name and one below. No lag here, it would push the name into the lower disc. */
     .stage {
@@ -38,7 +42,7 @@
     h1 { font-size: calc(78 * var(--u)); line-height: .88; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    /* The film slides in along its own direction, and whatever it passes over takes its colour. */
+    /* The film slides in along its own direction, and shows in the discs as it passes them. */
     .sheet { animation: arrive 1.6s cubic-bezier(.2, .7, .15, 1) .2s backwards; }
     @keyframes arrive { from { translate: calc(-1 * cos(var(--tilt)) * 100cqw) calc(-1 * sin(var(--tilt)) * 100cqw); } }
     /* While scrolling away, film and name lag behind together, so the discs come out from under the film. */
